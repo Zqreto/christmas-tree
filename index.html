@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f1b">
+  <meta name="description" content="Deja una carta en el árbol y abre los deseos que otros han colgado esta Navidad.">
+  <title>El Árbol de las Cartas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='25' font-size='28' text-anchor='middle' fill='%23f2d493'%3E✦%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="#inicio"><span aria-hidden="true">✦</span> El Árbol de las Cartas</a>
+      <nav class="header-nav" aria-label="Opciones del árbol">
+        <a class="header-link" href="#cartas">Leer cartas <span aria-hidden="true">↓</span></a>
+        <button id="motion-toggle" class="motion-toggle" type="button" hidden>
+          <span class="motion-icon" aria-hidden="true"></span>
+          <span id="motion-label">Pausar animaciones</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="title">
+      <div class="winter-backdrop" aria-hidden="true"></div>
+      <div class="tree-world">
+        <img class="tree-image" src="./assets/arbol.jpg" width="1440" height="960" alt="Un gran árbol de Navidad entre pinos nevados">
+        <div id="tree-lights" aria-hidden="true"></div>
+        <span class="tree-star" aria-hidden="true">✦</span>
+        <div id="ornaments" class="ornaments" role="group" aria-label="Cartas colgadas en el árbol"></div>
+      </div>
+      <div id="snow" class="snow" aria-hidden="true"></div>
+      <nav id="tree-pages" class="tree-pages" aria-label="Cambiar los sobres del árbol" hidden>
+        <button id="tree-previous" type="button" aria-label="Sobres anteriores">‹</button>
+        <span id="tree-range" role="status"></span>
+        <button id="tree-next" type="button" aria-label="Más sobres">›</button>
+      </nav>
+      <div class="hero-overlay wrap">
+        <div class="hero-copy">
+          <h1 id="title">El Árbol de<br> las <em>Cartas</em></h1>
+          <p class="intro">Toca un sobre para leer una carta.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="write-letter" class="button button-gold" type="button"><span class="envelope-icon" aria-hidden="true"></span> Dejar una carta</button>
+          <p id="preview-note" class="preview-note" hidden>Modo prueba · Las cartas se guardan en este navegador.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cartas" class="archive wrap" aria-labelledby="archive-title">
+      <header class="archive-header">
+        <h2 id="archive-title">Cartas del árbol</h2>
+        <p id="visible-count" class="visible-count" hidden></p>
+      </header>
+      <p id="archive-status" class="archive-status" role="status"></p>
+      <ul id="letter-list" class="letter-list"></ul>
+      <button id="load-letters" type="button" class="button button-outline" hidden>Ver más cartas</button>
+    </section>
+  </main>
+
+  <dialog id="compose-dialog" class="paper" aria-labelledby="compose-title">
+    <button class="close" type="button" data-close aria-label="Cerrar formulario">×</button>
+    <h2 id="compose-title">Deja una carta</h2>
+    <p id="public-note" class="paper-intro">Las cartas aprobadas son públicas. Escribe sin incluir datos personales.</p>
+    <form id="letter-form" aria-describedby="public-note">
+      <label for="alias">Apodo <span class="optional">Opcional</span></label>
+      <input id="alias" name="alias" maxlength="30" placeholder="Anónimo" autocomplete="off">
+      <label for="message">Tu carta</label>
+      <textarea id="message" name="message" rows="5" minlength="5" maxlength="600" required placeholder="Esta Navidad deseo…"></textarea>
+      <p id="character-count" class="character-count" aria-hidden="true">0 / 600</p>
+      <fieldset>
+        <legend>Color del sobre</legend>
+        <div class="colors" role="group" aria-label="Paleta de colores">
+          <button class="color-swatch" type="button" data-color="#ad3e47" aria-label="Rojo" aria-pressed="true"></button>
+          <button class="color-swatch" type="button" data-color="#c79243" aria-label="Dorado" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#437a63" aria-label="Verde" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#427eaa" aria-label="Azul" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#a06bb6" aria-label="Lila" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#d77f9b" aria-label="Rosa" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#e5d3a9" aria-label="Crema" aria-pressed="false"></button>
+          <button class="color-swatch" type="button" data-color="#33313c" aria-label="Carbón" aria-pressed="false"></button>
+        </div>
+        <div class="custom-color">
+          <label class="custom-color-label" for="letter-color">
+            <input id="letter-color" type="color" name="color" value="#ad3e47">
+            <span>Elegir otro color</span>
+          </label>
+          <span id="color-preview" class="color-preview mail-colors" aria-hidden="true">
+            <span class="mail-face"><span class="mail-seal">✦</span></span>
+          </span>
+        </div>
+      </fieldset>
+      <button id="submit-letter" class="button button-dark" type="submit">Colgar mi carta</button>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+  <dialog id="read-dialog" class="paper read-paper mail-colors" aria-label="Carta">
+    <button class="close" type="button" data-close aria-label="Cerrar carta">×</button>
+    <div class="opening-envelope" aria-hidden="true">
+      <span class="opening-back"></span>
+      <span class="opening-flap"></span>
+      <span class="opening-letter"></span>
+      <span class="opening-pocket"></span>
+    </div>
+    <div class="letter-text">
+      <p id="read-message" class="read-message"></p>
+      <p id="read-alias" class="signature"></p>
+    </div>
+  </dialog>
+  <div id="notification" class="notification" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">Activa JavaScript para abrir y dejar cartas.</p></noscript>
+</body>
+</html>
